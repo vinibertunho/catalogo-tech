@@ -1,16 +1,51 @@
-# React + Vite
+# 🖥️ Catálogo Tech - React Filter
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Um projeto simples e eficiente desenvolvido em **React** para demonstrar a funcionalidade de filtragem dinâmica de dados. O catálogo permite visualizar produtos de tecnologia e filtrá-los por categorias em tempo real.
 
-Currently, two official plugins are available:
+## 🚀 Funcionalidades
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+* **Listagem de Produtos:** Exibição dinâmica de itens a partir de um array de objetos.
+* **Filtro por Categoria:** Alternância rápida entre categorias (Periféricos, Telas, Áudio, Hardware, etc.).
+* **Contador Dinâmico:** Mostra a quantidade de itens encontrados para cada filtro aplicado.
+* **Interface Responsiva:** Estilização via CSS Modules para um visual limpo e organizado.
 
-## React Compiler
+## 🛠️ Tecnologias Utilizadas
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+* **React.js** (Hooks: `useState`)
+* **JavaScript (ES6+)** (Métodos: `.filter()` e `.map()`)
+* **CSS Modules** (Estilização isolada)
 
-## Expanding the ESLint configuration
+## 📦 Como rodar o projeto
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+1.  **Clone o repositório:**
+    ```bash
+    git clone [https://github.com/seu-usuario/catalogo-tech.git](https://github.com/seu-usuario/catalogo-tech.git)
+    ```
+
+2.  **Entre na pasta do projeto:**
+    ```bash
+    cd catalogo-tech
+    ```
+
+3.  **Instale as dependências:**
+    ```bash
+    npm install
+    ```
+
+4.  **Inicie o servidor de desenvolvimento:**
+    ```bash
+    npm run dev
+    ```
+    O projeto abrirá automaticamente em `http://localhost:3000`.
+
+## 📂 Estrutura do Código Principal
+
+O coração do projeto reside na lógica de filtragem dentro do componente `App.js`:
+
+```javascript
+const produtosFiltrados = todosOsProdutos.filter((produto) => {
+    if (categoriaAtiva === 'Todos') {
+        return true;
+    }
+    return produto.categoria === categoriaAtiva;
+});
